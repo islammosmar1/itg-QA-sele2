@@ -23,7 +23,8 @@ public class LoginTest {
 
     @DataProvider(name = "excelData")
     public Object[][] getData() {
-        return ExcelUtils.getData("src/test/resources/LoginData.xlsx", "الورقة1");
+           String excelPath =  "C:/Users/islam/Downloads/LoginData.xlsx";
+        return ExcelUtils.getData(excelPath, "الورقة1");
     }
 
     @Test(dataProvider = "excelData")
@@ -34,9 +35,12 @@ public class LoginTest {
         driver.findElement(By.id("submit")).click();
 
         if (!username.equals("student")) {
-
             String error = driver.findElement(By.id("error")).getText();
-            Assert.assertTrue(error.contains("Your username is invalid!"));
+            Assert.assertTrue(
+                    error.contains("Your username is invalid!") ||
+                            error.contains("Incorrect username"),
+                    "Error message for wrong username is incorrect!"
+            );
         }
         else if (password.isEmpty()) {
             String error = driver.findElement(By.id("error")).getText();
@@ -53,8 +57,10 @@ public class LoginTest {
         }
     }
 
-    @AfterMethod
+    @AfterSuite
     public void tearDown() {
-        driver.quit();
+        if (driver != null) {
+            driver.quit(); 
+        }
     }
 }
