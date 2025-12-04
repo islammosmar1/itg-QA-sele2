@@ -28,7 +28,7 @@ public class LoginTest {
     }
 
     @Test(dataProvider = "excelData")
-    public void loginTest(String username, String password) {
+    public void loginTest(String username, String password) throws InterruptedException {
 
         driver.findElement(By.id("username")).sendKeys(username);
         driver.findElement(By.id("password")).sendKeys(password);
@@ -54,13 +54,13 @@ public class LoginTest {
 
             String message = driver.findElement(By.tagName("h1")).getText();
             Assert.assertEquals(message, "Logged In Successfully");
-        }
-    }
+        }Thread.sleep(2000);
 
+    }
     @AfterSuite
     public void tearDown() {
         if (driver != null) {
-            driver.quit(); 
+            driver.quit();
         }
     }
 }
